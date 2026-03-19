@@ -1,0 +1,14 @@
+{
+  "name": "example-express-app",
+  "version": "1.0.0",
+  "description": "Example Express app instrumented with node-health-agent",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "node-health-agent": "file:../../agents/node-agent"
+  }
+}

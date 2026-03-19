@@ -1,0 +1,16 @@
+{
+  "name": "platform-health-monitor-server",
+  "version": "1.0.0",
+  "description": "Monitor Server — telemetry ingestion and query API",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js"
+  },
+  "dependencies": {
+    "@fastify/cors": "^9.0.1",
+    "dotenv": "^16.4.5",
+    "fastify": "^4.27.0",
+    "pg": "^8.11.5"
+  }
+}
