@@ -7,7 +7,10 @@
     "example": "examples"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "server": "cd server && npm run dev",
+    "dashboard": "cd dashboard && npm run dev",
+    "example": "cd examples && npm start",
+    "dev": "concurrently \"npm run server\" \"npm run dashboard\""
   },
   "repository": {
     "type": "git",
@@ -20,5 +23,8 @@
   "bugs": {
     "url": "https://github.com/LazorAmorie/platform-health-monitor/issues"
   },
-  "homepage": "https://github.com/LazorAmorie/platform-health-monitor#readme"
+  "homepage": "https://github.com/LazorAmorie/platform-health-monitor#readme",
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
 }

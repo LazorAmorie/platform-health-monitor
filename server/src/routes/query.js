@@ -3,6 +3,15 @@
 const pool = require('../db/pool')
 
 async function queryRoutes (fastify) {
+  function buildWhereClause (conditions, suffix = '') {
+    if (conditions.length === 0) {
+      return suffix ? `WHERE ${suffix}` : ''
+    }
+
+    const where = `WHERE ${conditions.join(' AND ')}`
+    return suffix ? `${where} AND ${suffix}` : where
+  }
+
   /**
    * GET /services
    * Returns all services with their health status.
@@ -48,7 +57,7 @@ async function queryRoutes (fastify) {
         conditions.push(`endpoint = $${params.length}`)
       }
 
-      const where  = conditions.length ? `WHERE ${conditions.join(' AND ')}` : ''
+      const where  = buildWhereClause(conditions)
       const lim    = Math.min(parseInt(limit, 10) || 200, 1000)
       params.push(lim)
 
@@ -83,7 +92,7 @@ async function queryRoutes (fastify) {
         conditions.push(`service = $${params.length}`)
       }
 
-      const where = conditions.length ? `WHERE ${conditions.join(' AND ')}` : ''
+      const where = buildWhereClause(conditions)
 
       const { rows } = await pool.query(
         `SELECT
@@ -121,6 +130,14 @@ async function queryRoutes (fastify) {
     try {
       const params     = []
       const conditions = []
+      const lookbackByInterval = {
+        '5m': '5 minutes',
+        '15m': '15 minutes',
+        '1h': '1 hour',
+        '6h': '6 hours',
+        '24h': '24 hours',
+      }
+      const lookback = lookbackByInterval[interval] || '6 hours'
 
       if (service) {
         params.push(service)
@@ -131,7 +148,10 @@ async function queryRoutes (fastify) {
         conditions.push(`endpoint = $${params.length}`)
       }
 
-      const where = conditions.length ? `WHERE ${conditions.join(' AND ')}` : ''
+      const where = buildWhereClause(
+        conditions,
+        `timestamp > NOW() - INTERVAL '${lookback}'`
+      )
 
       const { rows } = await pool.query(
         `SELECT
@@ -141,7 +161,6 @@ async function queryRoutes (fastify) {
            SUM(CASE WHEN status_code >= 400 THEN 1 ELSE 0 END) AS errors
          FROM metrics
          ${where}
-           AND timestamp > NOW() - INTERVAL '6 hours'
          GROUP BY bucket
          ORDER BY bucket ASC`,
         params
@@ -168,7 +187,7 @@ async function queryRoutes (fastify) {
         conditions.push(`service = $${params.length}`)
       }
 
-      const where = conditions.length ? `WHERE ${conditions.join(' AND ')}` : ''
+      const where = buildWhereClause(conditions)
       const lim   = Math.min(parseInt(limit, 10) || 100, 500)
       params.push(lim)
 
@@ -189,3 +208,4 @@ async function queryRoutes (fastify) {
 }
 
 module.exports = queryRoutes
+

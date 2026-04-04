@@ -1,0 +1,1 @@
+D:/Program Files/Postgres/18/bin/postgres.exe "-D" ".tmp-pg/data" "-p" "55432" "-h" "localhost"

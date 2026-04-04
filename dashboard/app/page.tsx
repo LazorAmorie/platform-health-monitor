@@ -1,183 +1,167 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import Link from 'next/link'
-import {
-  getServices,
-  getMetricsSummary,
-  calculateHealthScore,
-  getHealthStatus,
-  type Service,
-  type MetricsSummary,
-} from '@/lib/api'
-import { ServiceCard, HealthScoreBadge, StatsGrid, LoadingSpinner, EmptyState } from '@/components/ServiceCard'
+import type { Service } from '@/lib/api'
+import { EmptyState, LoadingSpinner, StatsGrid } from '@/components/ServiceCard'
 
-export default function ServicesOverviewPage() {
+const SERVICES_URL = `${
+  process.env.NEXT_PUBLIC_MONITOR_SERVER || 'http://localhost:4000'
+}/services`
+
+function isHealthy(service: Service) {
+  return service.status === 'healthy' && service.seconds_since_heartbeat < 30
+}
+
+function formatLastSeen(lastSeen: string) {
+  return new Intl.DateTimeFormat('en-US', {
+    month: 'short',
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+  }).format(new Date(lastSeen))
+}
+
+export default function HomePage() {
   const [services, setServices] = useState<Service[]>([])
-  const [summaryByService, setSummaryByService] = useState<Map<string, MetricsSummary[]>>(new Map())
   const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
-    async function load() {
-      setLoading(true)
-      try {
-        const svc = await getServices()
-        setServices(svc)
+    let isMounted = true
 
-        // Load summary for each service
-        const summaryMap = new Map<string, MetricsSummary[]>()
-        for (const service of svc) {
-          const summary = await getMetricsSummary(service.name)
-          summaryMap.set(service.name, summary)
+    async function loadServices() {
+      try {
+        const response = await fetch(SERVICES_URL, { cache: 'no-store' })
+
+        if (!response.ok) {
+          throw new Error(`Failed to load services (${response.status})`)
         }
-        setSummaryByService(summaryMap)
+
+        const data = (await response.json()) as Service[]
+
+        if (isMounted) {
+          setServices(data)
+          setError(null)
+        }
+      } catch (loadError) {
+        if (isMounted) {
+          setError(loadError instanceof Error ? loadError.message : 'Unable to load services')
+        }
       } finally {
-        setLoading(false)
+        if (isMounted) {
+          setLoading(false)
+        }
       }
     }
 
-    load()
-    // Refresh every 5 seconds
-    const interval = setInterval(load, 5000)
-    return () => clearInterval(interval)
+    loadServices()
+    const interval = setInterval(loadServices, 5000)
+
+    return () => {
+      isMounted = false
+      clearInterval(interval)
+    }
   }, [])
 
-  if (loading && services.length === 0) {
-    return <LoadingSpinner />
-  }
-
-  if (services.length === 0) {
-    return (
-      <div>
-        <EmptyState message="No services registered yet. Start your monitoring agent to see services here." />
-        <p className="mt-4 text-sm text-gray-600">
-          See <Link href="/health" className="text-blue-600 hover:underline">Health Scores</Link> for more details.
-        </p>
-      </div>
-    )
-  }
-
-  // Calculate overall stats
-  const healthyCount = services.filter(
-    s => s.status === 'healthy' && s.seconds_since_heartbeat < 30
-  ).length
-
-  const totalEndpoints = Array.from(summaryByService.values()).reduce(
-    (sum, summaries) => sum + summaries.length,
-    0
-  )
-
-  const totalErrors = Array.from(summaryByService.values()).reduce((sum, summaries) => {
-    return sum + summaries.reduce((s, summary) => s + summary.error_count, 0)
-  }, 0)
+  const healthyServices = services.filter(isHealthy).length
+  const unhealthyServices = services.length - healthyServices
+  const latestHeartbeat = services.length
+    ? services.reduce((latest, service) => {
+        return new Date(service.last_seen) > new Date(latest.last_seen) ? service : latest
+      }).last_seen
+    : null
 
   const stats = [
+    { label: 'Registered services', value: services.length },
+    { label: 'Healthy', value: healthyServices },
+    { label: 'Needs attention', value: unhealthyServices },
     {
-      label: 'Healthy Services',
-      value: `${healthyCount}/${services.length}`,
-    },
-    {
-      label: 'Total Endpoints',
-      value: totalEndpoints,
-    },
-    {
-      label: 'Total Errors',
-      value: totalErrors,
-    },
-    {
-      label: 'Services Monitored',
-      value: services.length,
+      label: 'Latest heartbeat',
+      value: latestHeartbeat ? formatLastSeen(latestHeartbeat) : 'Waiting',
     },
   ]
 
   return (
-    <div className="space-y-8">
-      {/* Stats Grid */}
+    <div className="space-y-6">
       <StatsGrid stats={stats} />
 
-      {/* Services Grid */}
-      <div>
-        <h2 className="mb-4 text-xl font-semibold text-gray-900">Services</h2>
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {services.map(service => {
-            const summaries = summaryByService.get(service.name) || []
-            const avgLatency =
-              summaries.length > 0
-                ? Math.round(
-                    summaries.reduce((sum, s) => sum + s.avg_latency, 0) /
-                      summaries.length
-                  )
-                : 0
-            const totalErrors = summaries.reduce((sum, s) => sum + s.error_count, 0)
-            const totalRequests = summaries.reduce((sum, s) => sum + s.total_requests, 0)
-            const errorRate = totalRequests > 0 ? (totalErrors / totalRequests) * 100 : 0
-
-            const isHealthy = service.status === 'healthy' && service.seconds_since_heartbeat < 30
-            const score = calculateHealthScore(avgLatency, errorRate, isHealthy)
-            const status = getHealthStatus(score, isHealthy)
-
-            return (
-              <div
-                key={service.id}
-                className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm"
-              >
-                <div className="flex items-start justify-between mb-4">
-                  <div>
-                    <h3 className="font-semibold text-gray-900">{service.name}</h3>
-                    <p className="text-sm text-gray-500">{service.project}</p>
-                  </div>
-                  <HealthScoreBadge score={score} />
-                </div>
-
-                <div className="space-y-2 border-t border-gray-100 pt-4">
-                  <div className="flex justify-between text-sm">
-                    <span className="text-gray-600">Status:</span>
-                    <span
-                      className={`font-medium ${
-                        isHealthy ? 'text-green-600' : 'text-red-600'
-                      }`}
-                    >
-                      {isHealthy ? 'Healthy' : 'Unhealthy'}
-                    </span>
-                  </div>
-                  <div className="flex justify-between text-sm">
-                    <span className="text-gray-600">Avg Latency:</span>
-                    <span className="text-gray-900">{avgLatency}ms</span>
-                  </div>
-                  <div className="flex justify-between text-sm">
-                    <span className="text-gray-600">Error Rate:</span>
-                    <span
-                      className={`${errorRate > 0 ? 'text-red-600 font-medium' : 'text-gray-900'}`}
-                    >
-                      {errorRate.toFixed(2)}%
-                    </span>
-                  </div>
-                  <div className="flex justify-between text-sm">
-                    <span className="text-gray-600">Endpoints:</span>
-                    <span className="text-gray-900">{summaries.length}</span>
-                  </div>
-                </div>
-              </div>
-            )
-          })}
+      {error ? (
+        <div className="rounded-3xl border border-red-200 bg-red-50 px-5 py-4 text-sm text-red-700">
+          Dashboard cannot reach the monitor server at `{SERVICES_URL}`. {error}
         </div>
-      </div>
+      ) : null}
+
+      <section className="overflow-hidden rounded-[28px] border border-slate-200/70 bg-[var(--panel-strong)]">
+        <div className="flex flex-col gap-2 border-b border-slate-200/70 px-5 py-5 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <h3 className="text-xl font-semibold text-slate-950">Observed services</h3>
+            <p className="mt-1 text-sm text-slate-600">
+              This list refreshes every 5 seconds from the local Fastify monitor server.
+            </p>
+          </div>
+          <p className="text-sm text-slate-500">Source: {SERVICES_URL}</p>
+        </div>
+
+        {loading && services.length === 0 ? (
+          <LoadingSpinner />
+        ) : services.length === 0 ? (
+          <div className="p-6">
+            <EmptyState message="No services have registered yet. Start the server, launch the example app, and hit an endpoint to see data here." />
+          </div>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="min-w-full divide-y divide-slate-200">
+              <thead className="bg-slate-50/90">
+                <tr>
+                  <th className="px-5 py-4 text-left text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
+                    Name
+                  </th>
+                  <th className="px-5 py-4 text-left text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
+                    Status
+                  </th>
+                  <th className="px-5 py-4 text-left text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
+                    Last seen
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200">
+                {services.map((service) => {
+                  const serviceHealthy = isHealthy(service)
+
+                  return (
+                    <tr key={service.id} className="bg-white/70">
+                      <td className="px-5 py-4 align-top">
+                        <p className="font-semibold text-slate-900">{service.name}</p>
+                        <p className="mt-1 text-sm text-slate-500">
+                          {service.project || 'Local project'}
+                        </p>
+                      </td>
+                      <td className="px-5 py-4 align-top">
+                        <span
+                          className={`inline-flex rounded-full px-3 py-1 text-sm font-medium ${
+                            serviceHealthy
+                              ? 'bg-emerald-100 text-emerald-800'
+                              : 'bg-red-100 text-red-700'
+                          }`}
+                        >
+                          {serviceHealthy ? 'healthy' : 'unhealthy'}
+                        </span>
+                      </td>
+                      <td className="px-5 py-4 align-top text-sm text-slate-600">
+                        <p>{formatLastSeen(service.last_seen)}</p>
+                        <p className="mt-1 text-xs uppercase tracking-[0.14em] text-slate-400">
+                          {service.seconds_since_heartbeat}s since heartbeat
+                        </p>
+                      </td>
+                    </tr>
+                  )
+                })}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
     </div>
   )
-}
-
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
-  );
 }

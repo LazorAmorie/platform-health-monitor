@@ -1,0 +1,3 @@
+[node-health-agent] Initialized — service="example-service" server="http://127.0.0.1:4000"
+[example-app] Listening on http://localhost:5000
+[example-app] Sending telemetry to http://127.0.0.1:4000

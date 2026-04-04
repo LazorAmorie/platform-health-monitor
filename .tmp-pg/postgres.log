@@ -1,0 +1,133 @@
+2026-04-03 00:31:39.183 SAST [4636] LOG:  starting PostgreSQL 18.1 on x86_64-windows, compiled by msvc-19.44.35219, 64-bit
+2026-04-03 00:31:39.297 SAST [4636] LOG:  listening on IPv6 address "::1", port 55432
+2026-04-03 00:31:39.298 SAST [4636] LOG:  listening on IPv4 address "127.0.0.1", port 55432
+2026-04-03 00:31:40.919 SAST [7876] LOG:  database system was shut down at 2026-04-03 00:30:15 SAST
+2026-04-03 00:31:41.204 SAST [4636] LOG:  database system is ready to accept connections
+2026-04-03 00:36:40.331 SAST [1176] LOG:  checkpoint starting: time
+2026-04-03 00:39:26.309 SAST [1176] LOG:  checkpoint complete: wrote 1022 buffers (6.2%), wrote 3 SLRU buffers; 1 WAL file(s) added, 0 removed, 0 recycled; write=162.317 s, sync=0.880 s, total=165.981 s; sync files=339, longest=0.007 s, average=0.003 s; distance=4855 kB, estimate=4855 kB; lsn=0/1CAF440, redo lsn=0/1CAF3B0
+2026-04-03 01:04:40.121 SAST [7468] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-04-03 01:06:40.669 SAST [1176] LOG:  checkpoint starting: time
+2026-04-03 01:06:45.380 SAST [1176] LOG:  checkpoint complete: wrote 4 buffers (0.0%), wrote 0 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=4.608 s, sync=0.007 s, total=4.713 s; sync files=2, longest=0.004 s, average=0.004 s; distance=28 kB, estimate=4372 kB; lsn=0/1CB6460, redo lsn=0/1CB63D0
+2026-04-03 01:08:07.287 SAST [7352] WARNING:  autovacuum worker took too long to start; canceled
+2026-04-03 01:08:21.643 SAST [13260] WARNING:  autovacuum worker started without a worker entry
+2026-04-03 01:33:05.034 SAST [10352] LOG:  could not receive data from client: An established connection was aborted by the software in your host machine.
+	
+2026-04-03 01:48:26.833 SAST [7352] WARNING:  autovacuum worker took too long to start; canceled
+2026-04-03 01:49:22.790 SAST [10020] WARNING:  autovacuum worker started without a worker entry
+2026-04-03 01:59:24.716 SAST [11076] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-04-03 02:01:45.066 SAST [1176] LOG:  checkpoint starting: time
+2026-04-03 02:01:55.529 SAST [1176] LOG:  checkpoint complete: wrote 22 buffers (0.1%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=9.307 s, sync=0.493 s, total=10.507 s; sync files=15, longest=0.162 s, average=0.033 s; distance=22 kB, estimate=3937 kB; lsn=0/1CBBF40, redo lsn=0/1CBBEB0
+2026-04-03 02:31:48.189 SAST [1176] LOG:  checkpoint starting: time
+2026-04-03 02:31:51.259 SAST [1176] LOG:  checkpoint complete: wrote 11 buffers (0.1%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=2.203 s, sync=0.790 s, total=3.086 s; sync files=12, longest=0.358 s, average=0.066 s; distance=11 kB, estimate=3545 kB; lsn=0/1CBEDC8, redo lsn=0/1CBED70
+2026-04-03 02:32:35.263 SAST [12968] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-04-03 02:36:48.618 SAST [1176] LOG:  checkpoint starting: time
+2026-04-03 02:36:50.258 SAST [1176] LOG:  checkpoint complete: wrote 11 buffers (0.1%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=1.535 s, sync=0.045 s, total=1.898 s; sync files=12, longest=0.006 s, average=0.004 s; distance=11 kB, estimate=3191 kB; lsn=0/1CC1B48, redo lsn=0/1CC1AF0
+2026-04-03 02:46:02.056 SAST [11924] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-04-03 02:46:02.062 SAST [3560] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-04-03 02:46:48.372 SAST [1176] LOG:  checkpoint starting: time
+2026-04-03 02:47:05.116 SAST [1176] LOG:  checkpoint complete: wrote 22 buffers (0.1%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=16.559 s, sync=0.051 s, total=16.772 s; sync files=19, longest=0.004 s, average=0.003 s; distance=91 kB, estimate=2881 kB; lsn=0/1CD8A28, redo lsn=0/1CD8998
+2026-04-03 02:51:48.135 SAST [1176] LOG:  checkpoint starting: time
+2026-04-03 02:51:50.241 SAST [1176] LOG:  checkpoint complete: wrote 11 buffers (0.1%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=2.006 s, sync=0.055 s, total=2.114 s; sync files=12, longest=0.006 s, average=0.005 s; distance=5 kB, estimate=2594 kB; lsn=0/1CDAA40, redo lsn=0/1CDA018
+2026-04-03 02:52:48.370 SAST [4636] LOG:  CreateProcess() call failed: A non-blocking socket operation could not be completed immediately.
+	 (error code 1455)
+2026-04-03 02:52:48.370 SAST [4636] LOG:  could not fork "autovacuum worker" process: A non-blocking socket operation could not be completed immediately.
+	
+2026-04-03 02:52:49.757 SAST [4636] LOG:  CreateProcess() call failed: A non-blocking socket operation could not be completed immediately.
+	 (error code 1455)
+2026-04-03 02:52:49.757 SAST [4636] LOG:  could not fork "autovacuum worker" process: A non-blocking socket operation could not be completed immediately.
+	
+2026-04-03 02:56:17.709 SAST [11436] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-04-03 02:56:21.537 SAST [14060] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-04-03 02:56:26.726 SAST [13996] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-04-03 02:56:32.096 SAST [688] LOG:  could not receive data from client: An established connection was aborted by the software in your host machine.
+	
+2026-04-03 02:56:48.316 SAST [1176] LOG:  checkpoint starting: time
+2026-04-03 02:56:53.201 SAST [12208] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-04-03 02:56:53.690 SAST [1176] LOG:  checkpoint complete: wrote 19 buffers (0.1%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=5.122 s, sync=0.054 s, total=5.405 s; sync files=17, longest=0.005 s, average=0.004 s; distance=78 kB, estimate=2342 kB; lsn=0/1CEE498, redo lsn=0/1CED8F8
+TopMemoryContext: 91264 total in 5 blocks; 8640 free (10 chunks); 82624 used
+  smgr relation table: 16384 total in 2 blocks; 4664 free (3 chunks); 11720 used
+  PgStat Pending: 1024 total in 1 blocks; 256 free (0 chunks); 768 used
+  TopTransactionContext: 8192 total in 1 blocks; 7432 free (8 chunks); 760 used
+  TransactionAbortContext: 32768 total in 1 blocks; 32528 free (0 chunks); 240 used
+  Portal hash: 8192 total in 1 blocks; 616 free (0 chunks); 7576 used
+  TopPortalContext: 8192 total in 1 blocks; 7952 free (0 chunks); 240 used
+  Relcache by OID: 16384 total in 2 blocks; 7736 free (3 chunks); 8648 used
+  CacheMemoryContext: 262144 total in 6 blocks; 400 free (6 chunks); 261744 used
+    index info: 1024 total in 1 blocks; 744 free (0 chunks); 280 used: pg_operator_oid_index
+    index info: 2048 total in 2 blocks; 824 free (3 chunks); 1224 used: pg_namespace_nspname_index
+    index info: 2048 total in 2 blocks; 824 free (3 chunks); 1224 used: pg_ts_template_oid_index
+    index info: 3072 total in 2 blocks; 1192 free (2 chunks); 1880 used: pg_amop_opr_fam_index
+    index info: 3072 total in 2 blocks; 1160 free (2 chunks); 1912 used: pg_default_acl_role_nsp_obj_index
+    index info: 3072 total in 2 blocks; 1192 free (2 chunks); 1880 used: pg_collation_name_enc_nsp_index
+    index info: 2048 total in 2 blocks; 824 free (3 chunks); 1224 used: pg_publication_rel_oid_index
+    index info: 2048 total in 2 blocks; 824 free (3 chunks); 1224 used: pg_range_rngtypid_index
+    index info: 3072 total in 2 blocks; 1296 free (3 chunks); 1776 used: pg_ts_dict_dictname_index
+    index info: 3072 total in 2 blocks; 1296 free (3 chunks); 1776 used: pg_type_typname_nsp_index
+    index info: 2048 total in 2 blocks; 824 free (3 chunks); 1224 used: pg_opfamily_oid_index
+    index info: 2048 total in 2 blocks; 824 free (3 chunks); 1224 used: pg_statistic_ext_oid_index
+    index info: 3072 total in 2 blocks; 1264 free (2 chunks); 1808 used: pg_statistic_ext_data_stxoid_inh_index
+    index info: 2048 total in 2 blocks; 824 free (3 chunks); 1224 used: pg_class_oid_index
+    index info: 3072 total in 2 blocks; 1192 free (2 chunks); 1880 used: pg_proc_proname_args_nsp_index
+    index info: 2048 total in 2 blocks; 792 free (3 chunks); 1256 used: pg_partitioned_table_partrelid_index
+    index info: 2048 total in 2 blocks; 824 free (3 chunks); 1224 used: pg_range_rngmultitypid_index
+    index info: 3072 total in 2 blocks; 1296 free (3 chunks); 1776 used: pg_transform_type_lang_index
+    index info: 3072 total in 2 blocks; 1296 free (3 chunks); 1776 used: pg_attribute_relid_attnum_index
+    index info: 2048 total in 2 blocks; 824 free (3 chunks); 1224 used: pg_proc_oid_index
+    index info: 2048 total in 2 blocks; 824 free (3 chunks); 1224 used: pg_language_oid_index
+    index info: 2048 total in 2 blocks; 824 free (3 chunks); 1224 used: pg_namespace_oid_index
+    index info: 2224 total in 2 blocks; 216 free (0 chunks); 2008 used: pg_amproc_fam_proc_index
+    index info: 2048 total in 2 blocks; 824 free (3 chunks); 1224 used: pg_foreign_server_name_index
+    index info: 3072 total in 2 blocks; 1296 free (3 chunks); 1776 used: pg_attribute_relid_attnam_index
+    index info: 3072 total in 2 blocks; 1264 free (2 chunks); 1808 used: pg_publication_namespace_pnnspid_pnpubid_index
+    index info: 2048 total in 2 blocks; 824 free (3 chunks); 1224 used: pg_conversion_oid_index
+    index info: 3072 total in 2 blocks; 1264 free (2 chunks); 1808 used: pg_user_mapping_user_server_index
+    index info: 3072 total in 2 blocks; 1264 free (2 chunks); 1808 used: pg_subscription_rel_srrelid_srsubid_index
+    index info: 2048 total in 2 blocks; 824 free (3 chunks); 1224 used: pg_sequence_seqrelid_index
+    index info: 2048 total in 2 blocks; 824 free (3 chunks); 1224 used: pg_extension_name_index
+    index info: 3072 total in 2 blocks; 1296 free (3 chunks); 1776 used: pg_conversion_name_nsp_index
+    index info: 2048 total in 2 blocks; 824 free (3 chunks); 1224 used: pg_authid_oid_index
+    index info: 3072 total in 2 blocks; 1160 free (2 chunks); 1912 used: pg_auth_members_member_role_index
+    index info: 2048 total in 2 blocks; 824 free (3 chunks); 1224 used: pg_subscription_oid_index
+    index info: 2048 total in 2 blocks; 824 free (3 chunks); 1224 used: pg_parameter_acl_oid_index
+    index info: 2048 total in 2 blocks; 824 free (3 chunks); 1224 used: pg_tablespace_oid_index
+    index info: 2048 total in 2 blocks; 824 free (3 chunks); 1224 used: pg_parameter_acl_parname_index
+    index info: 3072 total in 2 blocks; 1192 free (2 chunks); 1880 used: pg_shseclabel_object_index
+    index info: 2048 total in 2 blocks; 792 free (3 chunks); 1256 used: pg_replication_origin_roname_index
+    index info: 2048 total in 2 blocks; 824 free (3 chunks); 1224 used: pg_database_datname_index
+    index info: 3072 total in 2 blocks; 1296 free (3 chunks); 1776 used: pg_subscription_subname_index
+    index info: 2048 total in 2 blocks; 792 free (3 chunks); 1256 used: pg_replication_origin_roiident_index
+    index info: 3072 total in 2 blocks; 1160 free (2 chunks); 1912 used: pg_auth_members_role_member_index
+    index info: 2048 total in 2 blocks; 680 free (2 chunks); 1368 used: pg_database_oid_index
+    index info: 2048 total in 2 blocks; 824 free (3 chunks); 1224 used: pg_authid_rolname_index
+  PgStat Shared Ref Hash: 9264 total in 2 blocks; 712 free (0 chunks); 8552 used
+  PgStat Shared Ref: 1024 total in 1 blocks; 568 free (0 chunks); 456 used
+  LOCALLOCK hash: 8192 total in 1 blocks; 616 free (0 chunks); 7576 used
+  WAL record construction: 50200 total in 2 blocks; 6400 free (0 chunks); 43800 used
+  PrivateRefCount: 8192 total in 1 blocks; 2672 free (0 chunks); 5520 used
+  MdSmgr: 8192 total in 1 blocks; 7952 free (0 chunks); 240 used
+  GUCMemoryContext: 24576 total in 2 blocks; 11752 free (15 chunks); 12824 used
+    GUC hash table: 32768 total in 3 blocks; 11696 free (6 chunks); 21072 used
+  Timezones: 104112 total in 2 blocks; 2672 free (0 chunks); 101440 used
+  ErrorContext: 8192 total in 1 blocks; 7952 free (0 chunks); 240 used
+Grand total: 811048 bytes in 127 blocks; 167736 free (171 chunks); 643312 used
+2026-04-03 04:02:36.095 SAST [7544] ERROR:  out of memory
+2026-04-03 04:02:36.095 SAST [7544] DETAIL:  Failed on request of size 248 in memory context "CacheMemoryContext".
+2026-04-03 04:10:17.467 SAST [4636] LOG:  autovacuum worker (PID 13828) was terminated by exception 0xC000012D
+2026-04-03 04:10:17.467 SAST [4636] HINT:  See C include file "ntstatus.h" for a description of the hexadecimal value.
+2026-04-03 04:10:17.471 SAST [4636] LOG:  terminating any other active server processes
+2026-04-03 04:10:18.193 SAST [4636] LOG:  all server processes terminated; reinitializing
+2026-04-03 04:10:19.580 SAST [4636] LOG:  CreateProcess() call failed: No error (error code 1455)
+2026-04-03 04:10:19.580 SAST [4636] LOG:  could not fork "bgwriter" process: No error
+2026-04-03 04:10:19.780 SAST [4636] LOG:  startup process (PID 6812) was terminated by exception 0xC0000142
+2026-04-03 04:10:19.780 SAST [4636] HINT:  See C include file "ntstatus.h" for a description of the hexadecimal value.
+2026-04-03 04:10:19.781 SAST [4636] LOG:  aborting startup due to startup process failure
+2026-04-03 04:10:19.798 SAST [4636] LOG:  database system is shut down

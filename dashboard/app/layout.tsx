@@ -1,100 +1,93 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import Link from "next/link";
-import "./globals.css";
+import type { Metadata } from 'next'
+import { Geist, Geist_Mono } from 'next/font/google'
+import Link from 'next/link'
+import './globals.css'
 
 const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
+  variable: '--font-geist-sans',
+  subsets: ['latin'],
+})
 
 const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+  variable: '--font-geist-mono',
+  subsets: ['latin'],
+})
+
+const navigation = [
+  { href: '/', label: 'Services' },
+  { href: '/endpoints', label: 'Endpoints' },
+  { href: '/latency', label: 'Latency' },
+  { href: '/health', label: 'Health' },
+]
 
 export const metadata: Metadata = {
-  title: "Platform Health Monitor",
-  description: "Observability dashboard for service health and endpoint performance",
-};
+  title: 'Platform Health Monitor',
+  description: 'Local service health dashboard for the platform-health-monitor monorepo',
+}
 
 export default function RootLayout({
   children,
 }: Readonly<{
-  children: React.ReactNode;
+  children: React.ReactNode
 }>) {
+  const monitorServer = process.env.NEXT_PUBLIC_MONITOR_SERVER || 'http://localhost:4000'
+
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-gray-50`}
-      >
-        <div className="flex h-screen overflow-hidden">
-          {/* Sidebar */}
-          <nav className="w-64 border-r border-gray-200 bg-white shadow-sm">
-            <div className="flex h-16 items-center border-b border-gray-200 px-6">
-              <h1 className="text-xl font-bold text-gray-900">
-                Platform Health
-              </h1>
-            </div>
-            <div className="flex-1 overflow-y-auto px-3 py-4">
-              <ul className="space-y-2">
-                <li>
-                  <Link
-                    href="/"
-                    className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100"
-                  >
-                    <span>📊</span> Services Overview
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/endpoints"
-                    className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100"
-                  >
-                    <span>⚡</span> Endpoint Performance
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/latency"
-                    className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100"
-                  >
-                    <span>📈</span> Latency Trends
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/health"
-                    className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100"
-                  >
-                    <span>❤️</span> Health Scores
-                  </Link>
-                </li>
-              </ul>
-            </div>
-            <div className="border-t border-gray-200 p-4">
-              <p className="text-xs text-gray-500">
-                Monitor Server: {process.env.NEXT_PUBLIC_MONITOR_SERVER || 'http://localhost:4000'}
-              </p>
-            </div>
-          </nav>
+      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+        <div className="min-h-screen px-4 py-6 sm:px-6 lg:px-10">
+          <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-[260px_minmax(0,1fr)]">
+            <aside className="rounded-[28px] border border-white/60 bg-[var(--panel)] p-6 shadow-[0_22px_60px_rgba(15,23,42,0.10)] backdrop-blur">
+              <div className="space-y-3">
+                <p className="text-xs font-semibold uppercase tracking-[0.3em] text-teal-700">
+                  Platform Health
+                </p>
+                <div>
+                  <h1 className="text-2xl font-semibold text-slate-900">Local monitor</h1>
+                  <p className="mt-2 text-sm leading-6 text-slate-600">
+                    Fastify ingestion, PostgreSQL persistence, and a Next.js dashboard running
+                    directly on your machine.
+                  </p>
+                </div>
+              </div>
 
-          {/* Main Content */}
-          <main className="flex-1 overflow-auto">
-            <header className="border-b border-gray-200 bg-white px-8 py-4 shadow-sm">
-              <h2 className="text-2xl font-bold text-gray-900">
-                Platform Health Monitor
-              </h2>
-              <p className="text-sm text-gray-600 mt-1">
-                Real-time observability for your services
-              </p>
-            </header>
-            <div className="p-8">
-              {children}
-            </div>
-          </main>
+              <nav className="mt-8 space-y-2">
+                {navigation.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className="block rounded-2xl border border-transparent px-4 py-3 text-sm font-medium text-slate-700 transition hover:border-slate-200 hover:bg-white/70 hover:text-slate-950"
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </nav>
+
+              <div className="mt-8 rounded-2xl border border-teal-200/70 bg-[var(--accent-soft)] p-4">
+                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-teal-800">
+                  Monitor server
+                </p>
+                <p className="mt-2 break-all font-mono text-sm text-slate-800">{monitorServer}</p>
+              </div>
+            </aside>
+
+            <main className="rounded-[32px] border border-white/60 bg-[var(--panel)] shadow-[0_22px_60px_rgba(15,23,42,0.10)] backdrop-blur">
+              <header className="border-b border-slate-200/70 px-6 py-6 sm:px-8">
+                <p className="text-xs font-semibold uppercase tracking-[0.3em] text-slate-500">
+                  Dashboard
+                </p>
+                <h2 className="mt-2 text-3xl font-semibold text-slate-950">Service health overview</h2>
+                <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">
+                  Watch local services register, send heartbeats, and report telemetry with the
+                  apps talking directly to the local database and monitor server.
+                </p>
+              </header>
+
+              <div className="px-6 py-6 sm:px-8">{children}</div>
+            </main>
+          </div>
         </div>
       </body>
     </html>
-  );
+  )
 }

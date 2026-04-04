@@ -1,0 +1,9 @@
+{
+  "name": "node-health-agent",
+  "version": "1.0.0",
+  "description": "Lightweight Express middleware that instruments apps and ships telemetry to the Platform Health Monitor",
+  "main": "index.js",
+  "keywords": ["monitoring", "observability", "health", "telemetry", "express"],
+  "license": "MIT",
+  "dependencies": {}
+}

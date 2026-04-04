@@ -1,0 +1,9 @@
+{
+  "name": "platform-health-monitor-examples",
+  "private": true,
+  "scripts": {
+    "postinstall": "npm --prefix express-app install",
+    "start": "npm --prefix express-app start",
+    "dev": "npm --prefix express-app run dev"
+  }
+}

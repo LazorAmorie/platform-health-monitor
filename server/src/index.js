@@ -5,6 +5,7 @@ require('dotenv').config()
 const fastify = require('fastify')({ logger: true })
 const cors    = require('@fastify/cors')
 
+const pool = require('./db/pool')
 const ingestRoutes = require('./routes/ingest')
 const queryRoutes  = require('./routes/query')
 const { startHeartbeatChecker } = require('./services/heartbeat')
@@ -24,10 +25,13 @@ async function build () {
 }
 
 async function main () {
+  await pool.query('SELECT 1')
+
   const app  = await build()
   const port = parseInt(process.env.PORT || '4000', 10)
+  const host = process.env.HOST || '0.0.0.0'
 
-  await app.listen({ port, host: '0.0.0.0' })
+  await app.listen({ port, host })
   console.log(`[server] Monitor Server listening on port ${port}`)
 
   // Start background heartbeat staleness checker

@@ -1,0 +1,5 @@
+service_names=example-service,manual-check
+metric_endpoints=/api/error,/api/products,/api/users/:id,/api/hello,/api/error,/api/products,/api/users/:id,/api/hello,/api/error,/api/products
+dom_has_observed=False
+dom_has_example_service=False
+dom_has_status_column=False

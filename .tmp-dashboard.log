@@ -1,0 +1,12 @@
+▲ Next.js 16.1.7 (Turbopack)
+- Local:         http://127.0.0.1:3000
+- Network:       http://127.0.0.1:3000
+
+✓ Starting...
+Creating turbopack project {
+  dir: 'D:\\Geo\\Project\\platform-health-monitor\\dashboard',
+  testMode: true
+}
+✓ Ready in 179.4s
+○ Compiling / ...
+ GET / 200 in 30.2s (compile: 18.9s, render: 11.3s)
