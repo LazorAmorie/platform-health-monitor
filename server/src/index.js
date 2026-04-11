@@ -9,6 +9,12 @@ const pool = require('./db/pool')
 const ingestRoutes = require('./routes/ingest')
 const queryRoutes  = require('./routes/query')
 const { startHeartbeatChecker } = require('./services/heartbeat')
+const { startRuntimeMonitor } = require('./services/runtime-monitor')
+
+async function ensureDatabaseIndexes () {
+  await pool.query('CREATE INDEX IF NOT EXISTS idx_services_name ON services (name)')
+  await pool.query('CREATE INDEX IF NOT EXISTS idx_services_last_seen ON services (last_seen DESC)')
+}
 
 async function build () {
   // CORS — allow dashboard on any origin during development
@@ -26,8 +32,10 @@ async function build () {
 
 async function main () {
   await pool.query('SELECT 1')
+  await ensureDatabaseIndexes()
 
   const app  = await build()
+  startRuntimeMonitor(app)
   const port = parseInt(process.env.PORT || '4000', 10)
   const host = process.env.HOST || '0.0.0.0'
 

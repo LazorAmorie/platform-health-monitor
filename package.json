@@ -10,7 +10,8 @@
     "server": "cd server && npm run dev",
     "dashboard": "cd dashboard && npm run dev",
     "example": "cd examples && npm start",
-    "dev": "concurrently \"npm run server\" \"npm run dashboard\""
+    "dev": "concurrently \"npm run server\" \"npm run dashboard\"",
+    "load-test": "node scripts/load-test.js"
   },
   "repository": {
     "type": "git",

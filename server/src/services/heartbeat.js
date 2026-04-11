@@ -14,16 +14,19 @@ const HEARTBEAT_TIMEOUT_SECONDS = parseInt(
  */
 async function checkStaleness () {
   try {
-    const { rowCount } = await pool.query(
+    const { rows } = await pool.query(
       `UPDATE services
        SET status = 'unhealthy'
        WHERE status = 'healthy'
-         AND last_seen < NOW() - ($1 || ' seconds')::INTERVAL`,
+         AND last_seen < NOW() - ($1 || ' seconds')::INTERVAL
+       RETURNING name`,
       [HEARTBEAT_TIMEOUT_SECONDS]
     )
 
-    if (rowCount > 0) {
-      console.log(`[heartbeat] Marked ${rowCount} service(s) as unhealthy`)
+    if (rows.length > 0) {
+      for (const row of rows) {
+        console.log(`[status] ${row.name} DOWN (missed heartbeat)`)
+      }
     }
   } catch (err) {
     console.error('[heartbeat] Staleness check failed:', err.message)

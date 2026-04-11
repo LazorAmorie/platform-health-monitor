@@ -8,6 +8,25 @@ const SERVICES_URL = `${
   process.env.NEXT_PUBLIC_MONITOR_SERVER || 'http://localhost:4000'
 }/services`
 
+function hasSameServiceSnapshot(previous: Service[], next: Service[]) {
+  if (previous.length !== next.length) return false
+
+  for (let i = 0; i < previous.length; i += 1) {
+    const a = previous[i]
+    const b = next[i]
+    if (
+      a.id !== b.id ||
+      a.status !== b.status ||
+      a.last_seen !== b.last_seen ||
+      a.seconds_since_heartbeat !== b.seconds_since_heartbeat
+    ) {
+      return false
+    }
+  }
+
+  return true
+}
+
 function isHealthy(service: Service) {
   return service.status === 'healthy' && service.seconds_since_heartbeat < 30
 }
@@ -41,7 +60,9 @@ export default function HomePage() {
         const data = (await response.json()) as Service[]
 
         if (isMounted) {
-          setServices(data)
+          setServices((previous) =>
+            hasSameServiceSnapshot(previous, data) ? previous : data
+          )
           setError(null)
         }
       } catch (loadError) {

@@ -33,4 +33,5 @@ CREATE INDEX IF NOT EXISTS idx_metrics_service ON metrics (service);
 CREATE INDEX IF NOT EXISTS idx_metrics_timestamp ON metrics (timestamp DESC);
 CREATE INDEX IF NOT EXISTS idx_metrics_endpoint ON metrics (service, endpoint);
 CREATE INDEX IF NOT EXISTS idx_sys_metrics_service ON system_metrics (service);
+CREATE INDEX IF NOT EXISTS idx_services_name ON services (name);
 CREATE INDEX IF NOT EXISTS idx_services_last_seen ON services (last_seen DESC);

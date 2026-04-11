@@ -8,7 +8,7 @@ const pool = new Pool({
   user:     process.env.DB_USER     || 'monitor',
   password: process.env.DB_PASSWORD || '5002',
   database: process.env.DB_NAME     || 'platform_health',
-  max: 10,
+  max: 30,
   idleTimeoutMillis: 30_000,
   connectionTimeoutMillis: 5_000,
 })
